@@ -1,0 +1,52 @@
+{
+  "app": {
+    "name": "Freelance CRM",
+    "tagline": "Gérez vos clients en toute simplicité"
+  },
+  "auth": {
+    "welcomeBack": "Bon retour",
+    "signInTitle": "Connectez-vous à votre compte CRM",
+    "email": "Adresse email",
+    "emailPlaceholder": "vous@exemple.com",
+    "password": "Mot de passe",
+    "passwordPlaceholder": "Entrez votre mot de passe",
+    "signIn": "Se connecter",
+    "signingIn": "Connexion...",
+    "logout": "Déconnexion",
+    "sessionExpired": "Session expirée",
+    "reconnect": "Se reconnecter",
+    "loading": "Chargement...",
+    "errors": {
+      "invalidEmail": "Veuillez entrer une adresse email valide",
+      "passwordMinLength": "Le mot de passe doit contenir au moins 6 caractères"
+    }
+  },
+  "dashboard": {
+    "title": "Tableau de bord",
+    "welcome": "Bon retour ! Voici un aperçu de votre CRM.",
+    "stats": {
+      "totalLeads": "Total Prospects",
+      "companies": "Entreprises",
+      "activeDeals": "Affaires en cours",
+      "pendingFollowUps": "Relances en attente"
+    },
+    "quickActions": {
+      "title": "Actions rapides",
+      "addLead": "Ajouter prospect",
+      "addCompany": "Ajouter entreprise",
+      "newDeal": "Nouvelle affaire",
+      "scheduleFollowUp": "Planifier relance"
+    }
+  },
+  "common": {
+    "loading": "Chargement...",
+    "error": "Erreur",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "add": "Ajouter",
+    "search": "Rechercher",
+    "noResults": "Aucun résultat"
+  }
+}
