@@ -4,12 +4,16 @@ import { PeopleUpdate } from '@/types/database'
 
 type RouteParams = { params: Promise<{ id: string }> }
 
-// GET /api/peoples/[id] - Get a single person
+// GET /api/peoples/[id] - Get a single person with company
 export async function GET(request: NextRequest, { params }: RouteParams) {
   const { id } = await params
   const supabase = createServerClient()
 
-  const { data, error } = await supabase.from('peoples').select('*').eq('id', id).single()
+  const { data, error } = await supabase
+    .from('peoples')
+    .select('*, companies(*)')
+    .eq('id', id)
+    .single()
 
   if (error) {
     return NextResponse.json({ error: error.message }, { status: 404 })

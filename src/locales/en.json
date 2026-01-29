@@ -38,6 +38,53 @@
       "scheduleFollowUp": "Schedule Follow-up"
     }
   },
+  "prospects": {
+    "title": "Prospects",
+    "search": {
+      "placeholder": "Search by name or company..."
+    },
+    "table": {
+      "name": "First Name",
+      "lastName": "Last Name",
+      "email": "Email",
+      "company": "Company",
+      "status": "Status",
+      "empty": "No prospects found",
+      "loading": "Loading prospects..."
+    },
+    "pagination": {
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {{current}} of {{total}}",
+      "showing": "Showing {{from}} to {{to}} of {{total}} results"
+    },
+    "detail": {
+      "title": "Prospect Details",
+      "close": "Close",
+      "fields": {
+        "name": "First Name",
+        "email": "Email",
+        "phone": "Phone",
+        "jobTitle": "Job Title",
+        "company": "Company",
+        "status": "Status",
+        "leadSource": "Lead Source",
+        "leadScore": "Lead Score",
+        "isReachable": "Reachable",
+        "isCustomer": "Customer",
+        "nextFollowUp": "Next Follow-up",
+        "createdAt": "Created at",
+        "updatedAt": "Updated at"
+      }
+    },
+    "status": {
+      "NEW": "New",
+      "CONTACTED": "Contacted",
+      "PENDING": "Pending",
+      "UNQUALIFIED": "Unqualified",
+      "QUALIFIED": "Qualified"
+    }
+  },
   "common": {
     "loading": "Loading...",
     "error": "Error",
@@ -47,6 +94,8 @@
     "edit": "Edit",
     "add": "Add",
     "search": "Search",
-    "noResults": "No results"
+    "noResults": "No results",
+    "yes": "Yes",
+    "no": "No"
   }
 }

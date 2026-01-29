@@ -1,8 +1,22 @@
-import { People, PeopleInsert, PeopleUpdate } from '@/types/database'
+import {
+  People,
+  PeopleInsert,
+  PeopleUpdate,
+  PeopleWithCompany,
+  ProspectsListResponse,
+  ProspectsQueryParams,
+} from '@/types/database'
 
 export const peoplesApi = {
-  getAll: async (): Promise<People[]> => {
-    const response = await fetch('/api/peoples')
+  // Get paginated list of peoples with search
+  getList: async (params: ProspectsQueryParams = {}): Promise<ProspectsListResponse> => {
+    const searchParams = new URLSearchParams()
+
+    if (params.page) searchParams.set('page', params.page.toString())
+    if (params.limit) searchParams.set('limit', params.limit.toString())
+    if (params.search) searchParams.set('search', params.search)
+
+    const response = await fetch(`/api/peoples?${searchParams}`)
 
     if (!response.ok) {
       const error = await response.json()
@@ -12,7 +26,20 @@ export const peoplesApi = {
     return response.json()
   },
 
-  getById: async (id: string): Promise<People> => {
+  // Legacy: Get all peoples (no pagination)
+  getAll: async (): Promise<People[]> => {
+    const response = await fetch('/api/peoples?limit=1000')
+
+    if (!response.ok) {
+      const error = await response.json()
+      throw new Error(error.error || 'Failed to fetch peoples')
+    }
+
+    const result: ProspectsListResponse = await response.json()
+    return result.data
+  },
+
+  getById: async (id: string): Promise<PeopleWithCompany> => {
     const response = await fetch(`/api/peoples/${id}`)
 
     if (!response.ok) {

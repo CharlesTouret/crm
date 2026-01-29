@@ -38,6 +38,53 @@
       "scheduleFollowUp": "Planifier relance"
     }
   },
+  "prospects": {
+    "title": "Prospects",
+    "search": {
+      "placeholder": "Rechercher par nom ou entreprise..."
+    },
+    "table": {
+      "name": "Prénom",
+      "lastName": "Nom",
+      "email": "Email",
+      "company": "Entreprise",
+      "status": "Statut",
+      "empty": "Aucun prospect trouvé",
+      "loading": "Chargement des prospects..."
+    },
+    "pagination": {
+      "previous": "Précédent",
+      "next": "Suivant",
+      "page": "Page {{current}} sur {{total}}",
+      "showing": "Affichage de {{from}} à {{to}} sur {{total}} résultats"
+    },
+    "detail": {
+      "title": "Détails du prospect",
+      "close": "Fermer",
+      "fields": {
+        "name": "Prénom",
+        "email": "Email",
+        "phone": "Téléphone",
+        "jobTitle": "Poste",
+        "company": "Entreprise",
+        "status": "Statut",
+        "leadSource": "Source",
+        "leadScore": "Score",
+        "isReachable": "Joignable",
+        "isCustomer": "Client",
+        "nextFollowUp": "Prochaine relance",
+        "createdAt": "Créé le",
+        "updatedAt": "Modifié le"
+      }
+    },
+    "status": {
+      "NEW": "Nouveau",
+      "CONTACTED": "Contacté",
+      "PENDING": "En attente",
+      "UNQUALIFIED": "Non qualifié",
+      "QUALIFIED": "Qualifié"
+    }
+  },
   "common": {
     "loading": "Chargement...",
     "error": "Erreur",
@@ -47,6 +94,8 @@
     "edit": "Modifier",
     "add": "Ajouter",
     "search": "Rechercher",
-    "noResults": "Aucun résultat"
+    "noResults": "Aucun résultat",
+    "yes": "Oui",
+    "no": "Non"
   }
 }

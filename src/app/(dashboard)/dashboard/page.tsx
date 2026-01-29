@@ -1,23 +1,8 @@
 'use client'
 
-import { useRouter } from 'next/navigation'
-import { useMutation } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
-import {
-  Users,
-  Building2,
-  DollarSign,
-  Calendar,
-  Plus,
-  LogOut,
-  Loader2,
-  LucideIcon,
-} from 'lucide-react'
-import { authApi } from '@/services/api'
-import { useAppDispatch, useAppSelector } from '@/store/hooks'
-import { clearUser } from '@/store/slices/userSlice'
-import { persistor } from '@/store'
-import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher'
+import { Users, Building2, DollarSign, Calendar, Plus, LucideIcon } from 'lucide-react'
+import { Header } from '@/components/layout'
 
 interface StatCard {
   labelKey: string
@@ -58,19 +43,6 @@ const colorClasses = {
 
 export default function DashboardPage() {
   const { t } = useTranslation()
-  const router = useRouter()
-  const dispatch = useAppDispatch()
-  const { user } = useAppSelector((state) => state.user)
-
-  // Logout mutation
-  const logoutMutation = useMutation({
-    mutationFn: authApi.logout,
-    onSuccess: async () => {
-      dispatch(clearUser())
-      await persistor.purge()
-      router.push('/login')
-    },
-  })
 
   const stats: StatCard[] = [
     { labelKey: 'dashboard.stats.totalLeads', value: 0, icon: Users, color: 'blue' },
@@ -86,44 +58,9 @@ export default function DashboardPage() {
     { labelKey: 'dashboard.quickActions.scheduleFollowUp', icon: Calendar, color: 'amber' },
   ]
 
-  const handleLogout = () => {
-    logoutMutation.mutate()
-  }
-
   return (
     <div className="min-h-screen bg-slate-900">
-      {/* Header */}
-      <header className="bg-slate-800/50 border-b border-slate-700/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
-            {/* Logo */}
-            <div className="flex items-center space-x-3">
-              <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-lg flex items-center justify-center">
-                <Users className="w-5 h-5 text-white" />
-              </div>
-              <span className="text-white font-semibold">{t('app.name')}</span>
-            </div>
-
-            {/* User Menu */}
-            <div className="flex items-center space-x-4">
-              <LanguageSwitcher />
-              <span className="text-slate-400 text-sm">{user?.email}</span>
-              <button
-                onClick={handleLogout}
-                disabled={logoutMutation.isPending}
-                className="flex items-center gap-2 px-4 py-2 text-sm text-slate-300 hover:text-white hover:bg-slate-700/50 rounded-lg transition-colors disabled:opacity-50"
-              >
-                {logoutMutation.isPending ? (
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                ) : (
-                  <LogOut className="w-4 h-4" />
-                )}
-                {t('auth.logout')}
-              </button>
-            </div>
-          </div>
-        </div>
-      </header>
+      <Header />
 
       {/* Main Content */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
