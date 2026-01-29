@@ -4,10 +4,10 @@ import { useState, useCallback, useMemo } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { Users } from 'lucide-react'
-import { prospects2Api } from '@/services/api'
+import { prospectsApi } from '@/services/api'
 import { SearchBar, DataTable, Pagination, StatusBadge, StatusMap, Column } from '@/components/ui'
-import { Prospect2DetailModal } from '@/components/prospects2/Prospect2DetailModal'
-import { Prospect2WithDetails, PaginationMeta } from '@/types/database'
+import { ProspectDetailModal } from '@/components/prospects/ProspectDetailModal'
+import { ProspectWithDetails, PaginationMeta } from '@/types/database'
 
 const statusColorMap: StatusMap = {
   NEW: { bg: 'bg-blue-500/10', text: 'text-blue-500' },
@@ -17,15 +17,15 @@ const statusColorMap: StatusMap = {
   QUALIFIED: { bg: 'bg-green-500/10', text: 'text-green-500' },
 }
 
-export default function Prospects2Page() {
+export default function ProspectsPage() {
   const { t } = useTranslation()
   const [page, setPage] = useState(1)
   const [search, setSearch] = useState('')
   const [selectedProspectId, setSelectedProspectId] = useState<string | null>(null)
 
   const { data, isLoading } = useQuery({
-    queryKey: ['prospects2', page, search],
-    queryFn: () => prospects2Api.getList({ page, limit: 10, search: search || undefined }),
+    queryKey: ['prospects', page, search],
+    queryFn: () => prospectsApi.getList({ page, limit: 10, search: search || undefined }),
   })
 
   const handleSearchChange = useCallback((value: string) => {
@@ -35,7 +35,7 @@ export default function Prospects2Page() {
 
   const formatLastContacted = useCallback(
     (date: string | null) => {
-      if (!date) return t('prospects2.table.never')
+      if (!date) return t('prospects.table.never')
       const d = new Date(date)
       const now = new Date()
       const diffDays = Math.floor((now.getTime() - d.getTime()) / (1000 * 60 * 60 * 24))
@@ -49,11 +49,11 @@ export default function Prospects2Page() {
     [t]
   )
 
-  const columns: Column<Prospect2WithDetails>[] = useMemo(
+  const columns: Column<ProspectWithDetails>[] = useMemo(
     () => [
       {
         key: 'name',
-        header: t('prospects2.table.name'),
+        header: t('prospects.table.name'),
         render: (prospect) => (
           <div className="flex items-center gap-3">
             <div className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-500/10">
@@ -65,28 +65,28 @@ export default function Prospects2Page() {
       },
       {
         key: 'company',
-        header: t('prospects2.table.company'),
+        header: t('prospects.table.company'),
         render: (prospect) => prospect.companies?.name || '-',
       },
       {
         key: 'email',
-        header: t('prospects2.table.email'),
+        header: t('prospects.table.email'),
         render: (prospect) => prospect.email || '-',
       },
       {
         key: 'status',
-        header: t('prospects2.detail.fields.status'),
+        header: t('prospects.detail.fields.status'),
         render: (prospect) => (
           <StatusBadge
             status={prospect.status}
             statusMap={statusColorMap}
-            label={t(`prospects2.status.${prospect.status}`)}
+            label={t(`prospects.status.${prospect.status}`)}
           />
         ),
       },
       {
         key: 'lastContacted',
-        header: t('prospects2.table.lastContacted'),
+        header: t('prospects.table.lastContacted'),
         render: (prospect) => (
           <span className="text-slate-400">{formatLastContacted(prospect.lastContacted)}</span>
         ),
@@ -106,10 +106,10 @@ export default function Prospects2Page() {
     <div className="space-y-6">
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <h1 className="text-2xl font-bold text-white">{t('prospects2.title')}</h1>
+        <h1 className="text-2xl font-bold text-white">{t('prospects.title')}</h1>
         <div className="w-full sm:w-72">
           <SearchBar
-            placeholder={t('prospects2.search.placeholder')}
+            placeholder={t('prospects.search.placeholder')}
             defaultValue={search}
             onChange={handleSearchChange}
           />
@@ -122,8 +122,8 @@ export default function Prospects2Page() {
           columns={columns}
           data={data?.data || []}
           isLoading={isLoading}
-          emptyMessage={t('prospects2.table.empty')}
-          loadingMessage={t('prospects2.table.loading')}
+          emptyMessage={t('prospects.table.empty')}
+          loadingMessage={t('prospects.table.loading')}
           onRowClick={(prospect) => setSelectedProspectId(prospect.id)}
           getRowKey={(prospect) => prospect.id}
         />
@@ -133,13 +133,13 @@ export default function Prospects2Page() {
           <Pagination
             pagination={data.pagination || defaultPagination}
             onPageChange={setPage}
-            previousText={t('prospects2.pagination.previous')}
-            nextText={t('prospects2.pagination.next')}
-            pageText={t('prospects2.pagination.page', {
+            previousText={t('prospects.pagination.previous')}
+            nextText={t('prospects.pagination.next')}
+            pageText={t('prospects.pagination.page', {
               current: data.pagination.page,
               total: data.pagination.totalPages,
             })}
-            showingText={t('prospects2.pagination.showing', {
+            showingText={t('prospects.pagination.showing', {
               from: (data.pagination.page - 1) * data.pagination.limit + 1,
               to: Math.min(data.pagination.page * data.pagination.limit, data.pagination.total),
               total: data.pagination.total,
@@ -149,7 +149,7 @@ export default function Prospects2Page() {
       </div>
 
       {/* Detail Modal */}
-      <Prospect2DetailModal
+      <ProspectDetailModal
         prospectId={selectedProspectId}
         onClose={() => setSelectedProspectId(null)}
       />

@@ -1,18 +1,14 @@
-import {
-  Prospect2WithDetails,
-  Prospects2ListResponse,
-  ProspectsQueryParams,
-} from '@/types/database'
+import { ProspectWithDetails, ProspectsListResponse, ProspectsQueryParams } from '@/types/database'
 
-export const prospects2Api = {
-  getList: async (params: ProspectsQueryParams = {}): Promise<Prospects2ListResponse> => {
+export const prospectsApi = {
+  getList: async (params: ProspectsQueryParams = {}): Promise<ProspectsListResponse> => {
     const searchParams = new URLSearchParams()
 
     if (params.page) searchParams.set('page', params.page.toString())
     if (params.limit) searchParams.set('limit', params.limit.toString())
     if (params.search) searchParams.set('search', params.search)
 
-    const response = await fetch(`/api/prospects-2?${searchParams}`)
+    const response = await fetch(`/api/prospects?${searchParams}`)
 
     if (!response.ok) {
       const error = await response.json()
@@ -22,8 +18,8 @@ export const prospects2Api = {
     return response.json()
   },
 
-  getById: async (id: string): Promise<Prospect2WithDetails> => {
-    const response = await fetch(`/api/prospects-2/${id}`)
+  getById: async (id: string): Promise<ProspectWithDetails> => {
+    const response = await fetch(`/api/prospects/${id}`)
 
     if (!response.ok) {
       const error = await response.json()

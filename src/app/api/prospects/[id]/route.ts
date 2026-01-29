@@ -3,7 +3,7 @@ import { createServerClient } from '@/lib/supabase'
 
 type RouteParams = { params: Promise<{ id: string }> }
 
-// GET /api/prospects-2/[id] - Get a single prospect with company and last contacted
+// GET /api/prospects/[id] - Get a single prospect with company and last contacted
 export async function GET(request: NextRequest, { params }: RouteParams) {
   const { id } = await params
   const supabase = createServerClient()

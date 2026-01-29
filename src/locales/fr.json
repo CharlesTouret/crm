@@ -51,7 +51,7 @@
     "yes": "Oui",
     "no": "Non"
   },
-  "prospects2": {
+  "prospects": {
     "title": "Prospects",
     "search": {
       "placeholder": "Rechercher par nom ou entreprise..."

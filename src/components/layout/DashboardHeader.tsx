@@ -19,7 +19,7 @@ interface NavItem {
 
 const navItems: NavItem[] = [
   { href: '/dashboard', labelKey: 'dashboard.title', icon: LayoutDashboard },
-  { href: '/prospects-2', labelKey: 'prospects2.title', icon: Users },
+  { href: '/prospects', labelKey: 'prospects.title', icon: Users },
 ]
 
 export function DashboardHeader() {
