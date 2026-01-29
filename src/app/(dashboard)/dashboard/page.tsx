@@ -1,23 +1,7 @@
 'use client'
 
-import { useRouter } from 'next/navigation'
-import { useMutation } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
-import {
-  Users,
-  Building2,
-  DollarSign,
-  Calendar,
-  Plus,
-  LogOut,
-  Loader2,
-  LucideIcon,
-} from 'lucide-react'
-import { authApi } from '@/services/api'
-import { useAppDispatch, useAppSelector } from '@/store/hooks'
-import { clearUser } from '@/store/slices/userSlice'
-import { persistor } from '@/store'
-import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher'
+import { Users, Building2, DollarSign, Calendar, Plus, LucideIcon } from 'lucide-react'
 
 interface StatCard {
   labelKey: string
@@ -58,19 +42,6 @@ const colorClasses = {
 
 export default function DashboardPage() {
   const { t } = useTranslation()
-  const router = useRouter()
-  const dispatch = useAppDispatch()
-  const { user } = useAppSelector((state) => state.user)
-
-  // Logout mutation
-  const logoutMutation = useMutation({
-    mutationFn: authApi.logout,
-    onSuccess: async () => {
-      dispatch(clearUser())
-      await persistor.purge()
-      router.push('/login')
-    },
-  })
 
   const stats: StatCard[] = [
     { labelKey: 'dashboard.stats.totalLeads', value: 0, icon: Users, color: 'blue' },
@@ -86,106 +57,66 @@ export default function DashboardPage() {
     { labelKey: 'dashboard.quickActions.scheduleFollowUp', icon: Calendar, color: 'amber' },
   ]
 
-  const handleLogout = () => {
-    logoutMutation.mutate()
-  }
-
   return (
-    <div className="min-h-screen bg-slate-900">
-      {/* Header */}
-      <header className="bg-slate-800/50 border-b border-slate-700/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
-            {/* Logo */}
-            <div className="flex items-center space-x-3">
-              <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-lg flex items-center justify-center">
-                <Users className="w-5 h-5 text-white" />
-              </div>
-              <span className="text-white font-semibold">{t('app.name')}</span>
-            </div>
+    <div className="space-y-8">
+      {/* Welcome Section */}
+      <div>
+        <h1 className="text-2xl font-bold text-white">{t('dashboard.title')}</h1>
+        <p className="mt-1 text-slate-400">{t('dashboard.welcome')}</p>
+      </div>
 
-            {/* User Menu */}
-            <div className="flex items-center space-x-4">
-              <LanguageSwitcher />
-              <span className="text-slate-400 text-sm">{user?.email}</span>
-              <button
-                onClick={handleLogout}
-                disabled={logoutMutation.isPending}
-                className="flex items-center gap-2 px-4 py-2 text-sm text-slate-300 hover:text-white hover:bg-slate-700/50 rounded-lg transition-colors disabled:opacity-50"
-              >
-                {logoutMutation.isPending ? (
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                ) : (
-                  <LogOut className="w-4 h-4" />
-                )}
-                {t('auth.logout')}
-              </button>
-            </div>
-          </div>
-        </div>
-      </header>
-
-      {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {/* Welcome Section */}
-        <div className="mb-8">
-          <h1 className="text-2xl font-bold text-white">{t('dashboard.title')}</h1>
-          <p className="text-slate-400 mt-1">{t('dashboard.welcome')}</p>
-        </div>
-
-        {/* Stats Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-          {stats.map((stat) => {
-            const Icon = stat.icon
-            const colors = colorClasses[stat.color]
-            return (
-              <div
-                key={stat.labelKey}
-                className="bg-slate-800/50 backdrop-blur-xl rounded-xl border border-slate-700/50 p-6"
-              >
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-slate-400 text-sm">{t(stat.labelKey)}</p>
-                    <p className="text-2xl font-bold text-white mt-1">{stat.value}</p>
-                  </div>
-                  <div
-                    className={`w-12 h-12 ${colors.bg} rounded-xl flex items-center justify-center`}
-                  >
-                    <Icon className={`w-6 h-6 ${colors.text}`} />
-                  </div>
+      {/* Stats Grid */}
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+        {stats.map((stat) => {
+          const Icon = stat.icon
+          const colors = colorClasses[stat.color]
+          return (
+            <div
+              key={stat.labelKey}
+              className="rounded-xl border border-slate-700/50 bg-slate-800/50 p-6 backdrop-blur-xl"
+            >
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm text-slate-400">{t(stat.labelKey)}</p>
+                  <p className="mt-1 text-2xl font-bold text-white">{stat.value}</p>
+                </div>
+                <div
+                  className={`flex h-12 w-12 items-center justify-center rounded-xl ${colors.bg}`}
+                >
+                  <Icon className={`h-6 w-6 ${colors.text}`} />
                 </div>
               </div>
+            </div>
+          )
+        })}
+      </div>
+
+      {/* Quick Actions */}
+      <div className="rounded-xl border border-slate-700/50 bg-slate-800/50 p-6 backdrop-blur-xl">
+        <h2 className="mb-4 text-lg font-semibold text-white">
+          {t('dashboard.quickActions.title')}
+        </h2>
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+          {quickActions.map((action) => {
+            const Icon = action.icon
+            const colors = colorClasses[action.color]
+            return (
+              <button
+                key={action.labelKey}
+                onClick={action.onClick}
+                className="group flex flex-col items-center justify-center rounded-xl bg-slate-700/30 p-4 transition-colors hover:bg-slate-700/50"
+              >
+                <div
+                  className={`mb-2 flex h-10 w-10 items-center justify-center rounded-lg transition-colors ${colors.bg} ${colors.bgHover}`}
+                >
+                  <Icon className={`h-5 w-5 ${colors.text}`} />
+                </div>
+                <span className="text-sm text-slate-300">{t(action.labelKey)}</span>
+              </button>
             )
           })}
         </div>
-
-        {/* Quick Actions */}
-        <div className="bg-slate-800/50 backdrop-blur-xl rounded-xl border border-slate-700/50 p-6">
-          <h2 className="text-lg font-semibold text-white mb-4">
-            {t('dashboard.quickActions.title')}
-          </h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {quickActions.map((action) => {
-              const Icon = action.icon
-              const colors = colorClasses[action.color]
-              return (
-                <button
-                  key={action.labelKey}
-                  onClick={action.onClick}
-                  className="flex flex-col items-center justify-center p-4 bg-slate-700/30 hover:bg-slate-700/50 rounded-xl transition-colors group"
-                >
-                  <div
-                    className={`w-10 h-10 ${colors.bg} ${colors.bgHover} rounded-lg flex items-center justify-center mb-2 transition-colors`}
-                  >
-                    <Icon className={`w-5 h-5 ${colors.text}`} />
-                  </div>
-                  <span className="text-sm text-slate-300">{t(action.labelKey)}</span>
-                </button>
-              )
-            })}
-          </div>
-        </div>
-      </main>
+      </div>
     </div>
   )
 }

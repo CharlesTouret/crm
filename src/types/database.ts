@@ -348,3 +348,31 @@ export type FollowUpUpdate = Database['public']['Tables']['follow_ups']['Update'
 export type TemplateMessage = Database['public']['Tables']['template_messages']['Row']
 export type TemplateMessageInsert = Database['public']['Tables']['template_messages']['Insert']
 export type TemplateMessageUpdate = Database['public']['Tables']['template_messages']['Update']
+
+// Prospect2 types (with company and last contacted)
+export type Prospect2WithDetails = People & {
+  companies: Company | null
+  lastContacted: string | null
+}
+
+// Pagination types
+export interface PaginationMeta {
+  page: number
+  limit: number
+  total: number
+  totalPages: number
+}
+
+export interface PaginatedResponse<T> {
+  data: T[]
+  pagination: PaginationMeta
+}
+
+// Prospects2 API types
+export type Prospects2ListResponse = PaginatedResponse<Prospect2WithDetails>
+
+export interface ProspectsQueryParams {
+  page?: number
+  limit?: number
+  search?: string
+}

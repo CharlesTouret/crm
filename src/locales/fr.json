@@ -47,6 +47,54 @@
     "edit": "Modifier",
     "add": "Ajouter",
     "search": "Rechercher",
-    "noResults": "Aucun résultat"
+    "noResults": "Aucun résultat",
+    "yes": "Oui",
+    "no": "Non"
+  },
+  "prospects2": {
+    "title": "Prospects",
+    "search": {
+      "placeholder": "Rechercher par nom ou entreprise..."
+    },
+    "table": {
+      "name": "Nom",
+      "company": "Entreprise",
+      "email": "Email",
+      "lastContacted": "Dernier contact",
+      "never": "Jamais",
+      "empty": "Aucun prospect trouvé",
+      "loading": "Chargement des prospects..."
+    },
+    "pagination": {
+      "previous": "Précédent",
+      "next": "Suivant",
+      "page": "Page {{current}} sur {{total}}",
+      "showing": "Affichage de {{from}} à {{to}} sur {{total}} résultats"
+    },
+    "detail": {
+      "title": "Détails du prospect",
+      "fields": {
+        "name": "Nom",
+        "email": "Email",
+        "phone": "Téléphone",
+        "jobTitle": "Poste",
+        "company": "Entreprise",
+        "status": "Statut",
+        "leadSource": "Source",
+        "leadScore": "Score",
+        "isReachable": "Joignable",
+        "isCustomer": "Client",
+        "nextFollowUp": "Prochaine relance",
+        "lastContacted": "Dernier contact",
+        "createdAt": "Créé le"
+      }
+    },
+    "status": {
+      "NEW": "Nouveau",
+      "CONTACTED": "Contacté",
+      "PENDING": "En attente",
+      "UNQUALIFIED": "Non qualifié",
+      "QUALIFIED": "Qualifié"
+    }
   }
 }

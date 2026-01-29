@@ -9,7 +9,14 @@ const publicPages = ['/login', '/']
 const publicApiRoutes = ['/api/auth/login']
 
 // Pages protégées (nécessitent auth)
-const protectedPages = ['/dashboard', '/peoples', '/companies', '/deals', '/follow-ups']
+const protectedPages = [
+  '/dashboard',
+  '/peoples',
+  '/companies',
+  '/deals',
+  '/follow-ups',
+  '/prospects-2',
+]
 
 // Routes API protégées
 const protectedApiRoutes = [
@@ -19,6 +26,7 @@ const protectedApiRoutes = [
   '/api/companies',
   '/api/deals',
   '/api/follow-ups',
+  '/api/prospects-2',
 ]
 
 function isPublicPage(pathname: string): boolean {

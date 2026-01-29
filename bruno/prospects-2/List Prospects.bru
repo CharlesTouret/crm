@@ -1,0 +1,62 @@
+meta {
+  name: List Prospects
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/prospects-2?page=1&limit=10
+  body: none
+  auth: none
+}
+
+params:query {
+  page: 1
+  limit: 10
+  ~search: John
+}
+
+headers {
+  Cookie: access_token={{accessToken}}
+}
+
+docs {
+  # List Prospects
+
+  Returns a paginated list of prospects (peoples) with their company information and last contacted date.
+
+  ## Query Parameters
+
+  | Parameter | Type | Default | Description |
+  |-----------|------|---------|-------------|
+  | page | number | 1 | Page number |
+  | limit | number | 10 | Items per page (max 100) |
+  | search | string | - | Search by name, email, or company name |
+
+  ## Response
+
+  ```json
+  {
+    "data": [
+      {
+        "id": "uuid",
+        "name": "John Doe",
+        "email": "john@example.com",
+        "phone": "+33 6 12 34 56 78",
+        "status": "QUALIFIED",
+        "companies": {
+          "id": "uuid",
+          "name": "Acme Corp"
+        },
+        "lastContacted": "2026-01-15"
+      }
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 50,
+      "totalPages": 5
+    }
+  }
+  ```
+}
